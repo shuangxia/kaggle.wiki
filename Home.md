@@ -15,7 +15,7 @@
     4. number_boosting_rounds
 ## General Approach for Parameter Tuning
 1. Choose a relatively high learning rate (0.1 by default, 0.05 ~ 0.2 should work)
-2. Determine the optimum number of trees for this learning rate (40 ~ 70)
+2. Determine the optimum number of trees for this learning rate 
 3. Tune tree-specific parameters
 4. Tune regularization parameters
 5. Lower the learning rate and increase the estimators proportionally to get more robust models. 
@@ -26,13 +26,14 @@
     3. gamma = 0 : A smaller value like 0.1-0.2 can also be chosen for starting. This will anyways be tuned later.
     4. subsample, colsample_bytree = 0.8 : This is a commonly used used start value. Typical values range between 0.5-0.9.
     5. scale_pos_weight = 1: Because of high class imbalance.
-2. Take the default learning rate of 0.1 and do a grid search for the optimum value of number of trees.   
-    * if the best n_estimator turned out to be too high, try a higher learning rate; if it's too low, then try a smaller learning rate.
-3. Tuning tree-specific parameters
-The order of tuning variables should be decided carefully. You should take the variables with a higher impact on outcome first. For instance:   
-step 1: max_depth and min_samples_split.   
-step 2: min_samples_leaf
-step 3: max_features
-4. Tuning subsample and making models with lower learning rate
-* try different subsample values. Lets take values 0.6,0.7,0.75,0.8,0.85,0.9.
-* Now, we need to lower the learning rate and increase the number of estimators proportionally.
+2. Take the default learning rate of 0.1 and do a cv for the optimum value of number of trees.   
+    * if the best iteration number turned out to be too high, try a higher learning rate; if it's too low, then try a smaller learning rate.
+3. Tuning max_depth and min_child_weight
+4. Tuning gamma
+* Before proceeding, re-calibrate the number of boosting rounds for the updated parameters.
+5. Tune subsample and colsample_bytree
+6. Tuning Regularization Parameters
+* try different subsample values. Lets take values 0.6,0.7,0.8,0.9 for both.
+7. Now, we need to lower the learning rate and increase the number of boosting rounds proportionally.
+
+ref: https://www.analyticsvidhya.com/blog/2016/03/complete-guide-parameter-tuning-xgboost-with-codes-python/
